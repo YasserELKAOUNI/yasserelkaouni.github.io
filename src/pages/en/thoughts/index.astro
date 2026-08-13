@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPublishedPosts } from '../../../lib/posts';
+const posts = (await getPublishedPosts('en')).filter(
+  (post) => post.data.topic === 'thoughts',
+);
+---
+
+<BaseLayout
+  locale="en"
+  title="Thoughts"
+  description="Reflections on mathematics, technology, and artificial intelligence."
+  alternateUrl="/reflexions/"
+  active="thoughts"
+>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Topic 02</p><h1>Thoughts</h1><p class="lede">
+        Notes on mathematics, technology, and the systems we build.
+      </p>
+    </header>
+    <section class="latest-block" aria-label="Articles">
+      <PostList {posts} locale="en" />
+    </section>
+  </div>
+</BaseLayout>

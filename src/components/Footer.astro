@@ -1,0 +1,24 @@
+---
+import { routes, ui, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <p>{t.footer}</p>
+    <nav aria-label="Social">
+      <a href="https://github.com/YasserELKAOUNI" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/yasser-elkaouni/" rel="me"
+        >LinkedIn</a
+      >
+      <a href={locale === 'fr' ? '/rss.xml' : '/en/rss.xml'}>RSS</a>
+    </nav>
+    <a href={routes[locale].articles}>{t.articles}</a>
+    <p>© {new Date().getFullYear()} Yasser EL Kaouni</p>
+  </div>
+</footer>

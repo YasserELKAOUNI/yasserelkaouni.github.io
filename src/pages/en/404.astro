@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="en"
+  title="Page not found"
+  description="This address does not point to a published page."
+  alternateUrl="/404.html"
+  canonicalPath="/en/404/"
+>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Error 404</p><h1>Page<br />not found</h1><p
+        class="lede"
+      >
+        This address does not point to a published page. <a href="/en/"
+          >Back to home</a
+        >.
+      </p>
+    </header>
+  </div>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPublishedPosts } from '../../../lib/posts';
+const posts = await getPublishedPosts('en');
+---
+
+<BaseLayout
+  locale="en"
+  title="All articles"
+  description="All publications by Yasser EL Kaouni."
+  alternateUrl="/articles/"
+  active="articles"
+>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Index</p><h1>All<br />articles</h1><p class="lede">
+        A chronological index of publications.
+      </p>
+    </header><section class="latest-block">
+      <PostList {posts} locale="en" />
+    </section>
+  </div>
+</BaseLayout>
