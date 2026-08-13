@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  locale="fr"
+  title="Page introuvable"
+  description="Cette adresse ne mène à aucune page publiée."
+  alternateUrl="/en/404/"
+  canonicalPath="/404.html"
+>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Erreur 404</p><h1>Page<br />introuvable</h1><p
+        class="lede"
+      >
+        Cette adresse ne mène à aucune page publiée. <a href="/"
+          >Retour à l’accueil</a
+        >.
+      </p>
+    </header>
+  </div>
+</BaseLayout>

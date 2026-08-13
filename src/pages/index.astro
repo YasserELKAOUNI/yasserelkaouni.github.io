@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = await getPublishedPosts('fr');
+---
+
+<BaseLayout
+  locale="fr"
+  title="Yasser EL Kaouni"
+  description="Explorations en mathématiques, statistiques, data engineering et intelligence artificielle."
+  alternateUrl="/en/"
+  active="home"
+>
+  <div class="page-shell">
+    <section class="home-intro">
+      <p class="kicker">Mathématiques × Données × IA</p>
+      <h1>Idées,<br />modèles &<br />systèmes.</h1>
+      <p class="intro-copy">
+        J’explore l’intelligence artificielle, le deep learning et le data
+        engineering avec le regard des mathématiques appliquées.
+      </p>
+    </section>
+
+    <section class="topic-index" aria-label="Explorer">
+      <p class="eyebrow">Explorer</p>
+      <nav>
+        <a href="/deep-learning/">Deep Learning</a>
+        <a href="/reflexions/">Réflexions</a>
+        <a href="/a-propos/">À propos</a>
+      </nav>
+    </section>
+
+    <section class="latest-block">
+      <div class="section-title">
+        <p class="eyebrow">01</p><h2>Dernière publication</h2>
+      </div>
+      <PostList posts={posts.slice(0, 1)} locale="fr" />
+    </section>
+  </div>
+</BaseLayout>

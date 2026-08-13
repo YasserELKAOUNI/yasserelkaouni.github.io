@@ -1,0 +1,55 @@
+---
+import type { Locale } from '../lib/i18n';
+import { ui } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+import { formatDate, postUrl, readingTime } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  locale: Locale;
+}
+const { posts, locale } = Astro.props;
+const t = ui[locale];
+---
+
+{
+  posts.length ? (
+    <ol class="post-list">
+      {posts.map((post, index) => (
+        <li>
+          <article>
+            <p class="post-index" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </p>
+            <div class="post-main">
+              <p class="eyebrow">
+                {post.data.topic === 'deep-learning'
+                  ? 'Deep Learning'
+                  : t.thoughts}
+              </p>
+              <h2>
+                <a href={postUrl(post)}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+              <ul class="tag-list" aria-label="Tags">
+                {post.data.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <p class="post-meta">
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {formatDate(post.data.publishedAt, locale)}
+              </time>
+              <span>
+                {readingTime(post.body ?? '')} {t.minute}
+              </span>
+            </p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="empty-state">{t.empty}</p>
+  )
+}

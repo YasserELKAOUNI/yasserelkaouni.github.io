@@ -1,0 +1,67 @@
+---
+import { routes, ui, localeName, type Locale, type NavKey } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  active?: NavKey;
+  alternateUrl: string;
+}
+
+const { locale, active, alternateUrl } = Astro.props;
+const t = ui[locale];
+const alternateLocale: Locale = locale === 'fr' ? 'en' : 'fr';
+const nav = [
+  { key: 'deep-learning' as const, label: t.deepLearning },
+  { key: 'thoughts' as const, label: t.thoughts },
+  { key: 'about' as const, label: t.about },
+];
+---
+
+<a class="skip-link" href="#main">{t.skip}</a>
+<header class="site-header">
+  <div class="header-grid">
+    <a class="wordmark" href={routes[locale].home}>{t.name}</a>
+
+    <nav class="desktop-nav" aria-label={t.menu}>
+      {
+        nav.map((item) => (
+          <a
+            href={routes[locale][item.key]}
+            aria-current={active === item.key ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      class="language-link"
+      href={alternateUrl}
+      lang={alternateLocale}
+      hreflang={alternateLocale}
+    >
+      <span aria-hidden="true">{alternateLocale.toUpperCase()}</span>
+      <span class="sr-only">{localeName[alternateLocale]}</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary>{t.menu}</summary>
+      <nav aria-label={t.menu}>
+        {
+          nav.map((item) => (
+            <a
+              href={routes[locale][item.key]}
+              aria-current={active === item.key ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <a href={alternateUrl} lang={alternateLocale}
+          >{localeName[alternateLocale]}</a
+        >
+      </nav>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPublishedPosts } from '../../../lib/posts';
+const posts = (await getPublishedPosts('en')).filter(
+  (post) => post.data.topic === 'deep-learning',
+);
+---
+
+<BaseLayout
+  locale="en"
+  title="Deep Learning"
+  description="Articles about deep learning, transformers, and their applications."
+  alternateUrl="/deep-learning/"
+  active="deep-learning"
+>
+  <div class="page-shell">
+    <header class="page-header">
+      <p class="eyebrow">Topic 01</p><h1>Deep<br />Learning</h1><p class="lede">
+        Architectures, learning, and applications of neural networks.
+      </p>
+    </header>
+    <section class="latest-block" aria-label="Articles">
+      <PostList {posts} locale="en" />
+    </section>
+  </div>
+</BaseLayout>

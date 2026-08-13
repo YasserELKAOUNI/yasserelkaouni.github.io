@@ -1,0 +1,89 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import type { Locale } from '../lib/i18n';
+import { ui } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+import { formatDate, postUrl, readingTime } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  translation: Post;
+  locale: Locale;
+}
+const { post, translation, locale } = Astro.props;
+const { Content, headings } = await render(post);
+const t = ui[locale];
+const toc = headings.filter(
+  (heading) => heading.depth === 2 || heading.depth === 3,
+);
+---
+
+<BaseLayout
+  {locale}
+  title={post.data.title}
+  description={post.data.description}
+  alternateUrl={postUrl(translation)}
+  active={post.data.topic}
+  type="article"
+  image={post.data.image}
+>
+  <article class="article-shell">
+    <header class="article-header">
+      <p class="eyebrow">
+        {post.data.topic === 'deep-learning' ? 'Deep Learning' : t.thoughts}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="article-deck">{post.data.description}</p>
+      <div class="article-byline">
+        <p>
+          {t.published}{' '}
+          <time datetime={post.data.publishedAt.toISOString()}
+            >{formatDate(post.data.publishedAt, locale)}</time
+          >
+        </p>
+        <p>{readingTime(post.body ?? '')} {t.minute}</p>
+      </div>
+    </header>
+
+    {
+      post.data.image && (
+        <figure class="article-figure">
+          <img
+            src={post.data.image}
+            srcset={
+              post.data.imageSmall
+                ? `${post.data.imageSmall} 800w, ${post.data.image} 1792w`
+                : undefined
+            }
+            sizes="(max-width: 46rem) calc(100vw - 2rem), min(72vw, 66rem)"
+            alt={post.data.imageAlt ?? ''}
+            width="1792"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
+          />
+          {post.data.imageAlt && <figcaption>{post.data.imageAlt}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="article-grid">
+      {
+        toc.length >= 3 && (
+          <aside class="article-toc">
+            <p>{t.contents}</p>
+            <ol>
+              {toc.map((heading) => (
+                <li class:list={[`depth-${heading.depth}`]}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )
+      }
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</BaseLayout>

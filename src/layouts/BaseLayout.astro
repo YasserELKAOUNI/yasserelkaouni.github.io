@@ -1,0 +1,79 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Locale, NavKey } from '../lib/i18n';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternateUrl: string;
+  active?: NavKey;
+  canonicalPath?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  locale,
+  title,
+  description,
+  alternateUrl,
+  active,
+  canonicalPath = Astro.url.pathname,
+  image,
+  type = 'website',
+} = Astro.props;
+const canonical = new URL(canonicalPath, Astro.site);
+const alternate = new URL(alternateUrl, Astro.site);
+const frenchUrl = locale === 'fr' ? canonical : alternate;
+const englishUrl = locale === 'en' ? canonical : alternate;
+const fullTitle =
+  title === 'Yasser EL Kaouni' ? title : `${title} — Yasser EL Kaouni`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={frenchUrl} />
+    <link rel="alternate" hreflang="en" href={englishUrl} />
+    <link rel="alternate" hreflang="x-default" href={frenchUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="RSS"
+      href={locale === 'fr' ? '/rss.xml' : '/en/rss.xml'}
+    />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      name="twitter:card"
+      content={image ? 'summary_large_image' : 'summary'}
+    />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {
+      image && (
+        <meta name="twitter:image" content={new URL(image, Astro.site)} />
+      )
+    }
+  </head>
+  <body>
+    <Header {locale} {active} {alternateUrl} />
+    <main id="main"><slot /></main>
+    <Footer {locale} />
+  </body>
+</html>
